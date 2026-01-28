@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Private Journal</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #1a1a2e;
+            --primary: #00d4ff;
+            --text: #ffffff;
+            --text-muted: #8888aa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .screen {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2d2d4d;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .password-input {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .password-input input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #2d2d4d;
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .password-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #0077ff 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .error {
+            color: #ff5555;
+            margin-top: 1rem;
+            text-align: center;
+            min-height: 1.5rem;
+        }
+        
+        /* Journal Screen */
+        .journal-container {
+            width: 100%;
+        }
+        
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .journal-header h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 85, 85, 0.2);
+            border: 1px solid #ff5555;
+            border-radius: 8px;
+            color: #ff5555;
+            cursor: pointer;
+        }
+        
+        .editor {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #2d2d4d;
+        }
+        
+        .editor textarea {
+            width: 100%;
+            min-height: 200px;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+        
+        .editor textarea:focus {
+            outline: none;
+        }
+        
+        .save-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .entries-list {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid #2d2d4d;
+        }
+        
+        .entries-list h2 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .entry {
+            padding: 1rem;
+            border-bottom: 1px solid #2d2d4d;
+            margin-bottom: 1rem;
+        }
+        
+        .entry:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .entry-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .entry-content {
+            line-height: 1.6;
+        }
+        
+        .delete-btn {
+            margin-top: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 85, 85, 0.2);
+            border: 1px solid #ff5555;
+            border-radius: 5px;
+            color: #ff5555;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .no-entries {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                <h1>Private Journal</h1>
+                <p>Your encrypted personal space</p>
+            </div>
+            
+            <div class="password-input">
+                <input type="password" id="password" placeholder="Enter your secret password">
+                <button class="toggle-password" onclick="togglePassword()">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            
+            <button class="login-btn" onclick="login()">
+                <i class="fas fa-key"></i> Unlock Journal
+            </button>
+            
+            <div id="error" class="error"></div>
+            
+            <div style="margin-top: 2rem; text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+                <i class="fas fa-shield-alt"></i> All data is encrypted and private
+            </div>
+        </div>
+    </div>
+
+    <!-- Journal Screen -->
+    <div id="journal-screen" class="screen hidden">
+        <div class="journal-container">
+            <div class="journal-header">
+                <h1><i class="fas fa-book"></i> My Journal</h1>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-lock"></i> Lock
+                </button>
+            </div>
+
+            <div class="editor">
+                <textarea id="new-entry" placeholder="Write your thoughts here..."></textarea>
+                <button class="save-btn" onclick="saveEntry()">
+                    <i class="fas fa-save"></i> Save Entry
+                </button>
+            </div>
+
+            <div class="entries-list">
+                <h2><i class="fas fa-history"></i> Previous Entries</h2>
+                <div id="entries-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let entries = [];
+
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = event.currentTarget.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        async function login() {
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('error');
+            
+            if (!password) {
+                errorEl.textContent = 'Please enter your password';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+
+                if (response.ok) {
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('journal-screen').classList.remove('hidden');
+                    await loadEntries();
+                } else {
+                    errorEl.textContent = 'Invalid password';
+                }
+            } catch (error) {
+                errorEl.textContent = 'Network error. Try again.';
+            }
+        }
+
+        function logout() {
+            // Clear the cookie
+            document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            document.getElementById('journal-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('password').value = '';
+            entries = [];
+        }
+
+        async function saveEntry() {
+            const textarea = document.getElementById('new-entry');
+            const content = textarea.value.trim();
+            
+            if (!content) {
+                alert('Please write something before saving');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/entries', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content })
+                });
+
+                if (response.ok) {
+                    textarea.value = '';
+                    await loadEntries();
+                }
+            } catch (error) {
+                alert('Failed to save entry');
+            }
+        }
+
+        async function loadEntries() {
+            try {
+                const response = await fetch('/api/entries');
+                if (response.ok) {
+                    const data = await response.json();
+                    entries = data.entries || [];
+                    renderEntries();
+                }
+            } catch (error) {
+                console.error('Failed to load entries');
+            }
+        }
+
+        function renderEntries() {
+            const container = document.getElementById('entries-container');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="no-entries">No entries yet. Start writing!</div>';
+                return;
+            }
+
+            container.innerHTML = entries.map(entry => `
+                <div class="entry">
+                    <div class="entry-date">
+                        <i class="far fa-calendar"></i> ${new Date(entry.createdAt).toLocaleString()}
+                    </div>
+                    <div class="entry-content">${entry.content}</div>
+                    <button class="delete-btn" onclick="deleteEntry('${entry.id}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function deleteEntry(id) {
+            if (!confirm('Delete this entry?')) return;
+            
+            try {
+                const response = await fetch('/api/entries', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+
+                if (response.ok) {
+                    await loadEntries();
+                }
+            } catch (error) {
+                alert('Failed to delete entry');
+            }
+        }
+
+        // Check if already logged in
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/verify');
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('journal-screen').classList.remove('hidden');
+                    await loadEntries();
+                }
+            } catch (error) {
+                // Not logged in, stay on login screen
+            }
+        }
+
+        // Run on page load
+        checkAuth();
+    </script>
+</body>
+</html>
